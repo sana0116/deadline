@@ -1,0 +1,115 @@
+/*
+ *= require simple_calendar
+ *= require_tree .
+ *= require_self
+
+ * This is a manifest file that'll be compiled into application.css.
+ *
+ * With Propshaft, assets are served efficiently without preprocessing steps. You can still include
+ * application-wide styles in this file, but keep in mind that CSS precedence will follow the standard
+ * cascading order, meaning styles declared later in the document or manifest will override earlier ones,
+ * depending on specificity.
+ *
+ * Consider organizing styles into separate files 
+ for maintainability.
+ */
+.timer-modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  justify-content: center;
+  align-items: center;
+}
+
+/* ポップアップ本体 */
+.timer-modal-content {
+  background: white;
+  padding: 45px;
+  border-radius: 24px;
+  text-align: center;
+  width: 85%;
+  max-width: 400px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+  animation: popup 0.4s ease;
+}
+
+.celebration {
+  font-size: 60px;
+  margin-bottom: 15px;
+}
+
+.timer-modal-content h2 {
+  font-size: 26px;
+  margin-bottom: 20px;
+}
+
+.timer-modal-content p {
+  color: #666;
+  margin-bottom: 12px;
+}
+
+.timer-modal-content button {
+  display: block;
+  width: 100%;
+  padding: 14px;
+  margin-top: 15px;
+  border: none;
+  border-radius: 12px;
+  background: #a78bfa;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.timer-modal-content button:last-child {
+  background: #eee;
+  color: #555;
+}
+
+/* 登場アニメーション */
+@keyframes popup {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+/* カレンダー内のタスク */
+.calendar-task {
+  background-color: #ede9fe;
+  color: #5b21b6;
+  padding: 5px 8px;
+  margin-top: 5px;
+  border-radius: 6px;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* チェックボックス */
+.calendar-task input[type="checkbox"] {
+  cursor: pointer;
+  flex-shrink: 0;
+  accent-color: #8b5cf6;
+}
+
+/* タスク名 */
+.calendar-task label {
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+
+/* 完了したタスク */
+.calendar-task .completed-task {
+  text-decoration: line-through;
+  color: #999;
+  opacity: 0.7;
+}
+
+

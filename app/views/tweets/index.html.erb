@@ -1,0 +1,175 @@
+<h3>投稿一覧ページ</h3>
+<%= link_to "新規投稿へ", new_tweet_path %>
+<div class="tweets-container">
+  <% @tweets.each do |t| %>
+    <div class="tweet">
+    <%= t.user.email %>
+      <%= t.name %>
+       <%= link_to "詳細へ", tweet_path(t.id) %>
+    </div>
+     <%= link_to "編集する", edit_tweet_path(t.id) %>
+     <%= button_to "削除する", tweet_path(t.id), method: :delete %> 
+  <% end %>
+</div>
+<h2>タスクカレンダー</h2>
+
+<%= month_calendar events: @tweets.where.not(start_time: nil) do |date, tweets| %>
+  <%= date.day %>
+
+  <% tweets.each do |tweet| %>
+    <div class="calendar-task">
+
+      <input type="checkbox"
+             id="completed_<%= tweet.id %>"
+             <%= "checked" if tweet.completed? %>
+             onchange="updateTask(this, '<%= tweet_path(tweet) %>')">
+
+      <label for="completed_<%= tweet.id %>"
+             class="<%= 'completed-task' if tweet.completed? %>">
+        <%= tweet.name %>
+      </label>
+
+    </div>
+  <% end %>
+<% end %>
+
+<h2>作業タイマー</h2>
+
+<div class="timer">
+  <input type="number" id="timer-min" value="2" min="0">
+  <span>分</span>
+
+  <input type="number" id="timer-sec" value="0" min="0" max="59">
+  <span>秒</span>
+
+  <br><br>
+
+  <button type="button" onclick="cntStart()">スタート</button>
+  <button type="button" onclick="cntStop()">ストップ</button>
+  <button type="button" onclick="reSet()">リセット</button>
+</div>
+
+<div id="timer-modal" class="timer-modal">
+  <div class="timer-modal-content">
+    <div class="celebration">🎉</div>
+
+    <h2>チャレンジ達成！</h2>
+
+    <p>お疲れさまでした！</p>
+    <p>最初の一歩を踏み出せましたね。</p>
+    <p>もう少し続けてみませんか？</p>
+
+    <button type="button" onclick="continueTimer()">
+      もう5分頑張る
+    </button>
+
+    <button type="button" onclick="closeModal()">
+      今日はここまで
+    </button>
+  </div>
+</div>
+<script>
+  var timer1 = null;
+
+  function cntStart() {
+    if (timer1 !== null) return;
+
+    timer1 = setInterval(countDown, 1000);
+  }
+
+  function cntStop() {
+    clearInterval(timer1);
+    timer1 = null;
+  }
+
+  function countDown() {
+    var min = parseInt(document.getElementById("timer-min").value) || 0;
+    var sec = parseInt(document.getElementById("timer-sec").value) || 0;
+
+    var total = min * 60 + sec;
+
+    if (total <= 0) {
+      reSet();
+      showTimerModal();
+      return;
+    }
+
+    total--;
+
+    document.getElementById("timer-min").value = Math.floor(total / 60);
+    document.getElementById("timer-sec").value = total % 60;
+
+    if (total === 0) {
+      reSet();
+      showTimerModal();
+    }
+  }
+
+  function reSet() {
+    clearInterval(timer1);
+    timer1 = null;
+
+    document.getElementById("timer-min").value = 2;
+    document.getElementById("timer-sec").value = 0;
+  }
+
+  function showTimerModal() {
+    const modal = document.getElementById("timer-modal");
+
+    if (modal) {
+      modal.style.display = "flex";
+    } else {
+      alert("チャレンジ達成！");
+    }
+  }
+
+  function closeModal() {
+    document.getElementById("timer-modal").style.display = "none";
+  }
+
+  function continueTimer() {
+    closeModal();
+
+    document.getElementById("timer-min").value = 5;
+    document.getElementById("timer-sec").value = 0;
+
+    cntStart();
+  }
+</script>
+<script>
+  async function updateTask(checkbox, url) {
+    const completed = checkbox.checked;
+    checkbox.disabled = true;
+
+    try {
+      const response = await fetch(url, {
+        method: "PATCH",
+        headers: {
+          "Content-Type": "application/json",
+          "Accept": "application/json",
+          "X-CSRF-Token": document.querySelector('meta[name="csrf-token"]').content
+        },
+        body: JSON.stringify({
+          tweet: { completed: completed }
+        })
+      });
+
+      if (!response.ok) {
+        throw new Error("更新失敗");
+      }
+
+      const data = await response.json();
+
+      checkbox.checked = data.completed;
+
+      const label = checkbox.nextElementSibling;
+      label.classList.toggle("completed-task", data.completed);
+
+    } catch (error) {
+      checkbox.checked = !completed;
+      alert("タスクを更新できませんでした");
+    } finally {
+      checkbox.disabled = false;
+    }
+  }
+</script>

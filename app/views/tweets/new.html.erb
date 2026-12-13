@@ -1,0 +1,17 @@
+<h1>sana</h1>
+<h3>新規投稿ページ</h3>
+<%= form_for @tweet do |f| %>
+
+<div class="field">
+    <%= f.label :タスク名 %>
+    <%= f.text_field :name, :size => 30 %>
+</div>
+<div class="field">
+  <%= f.label :start_time, "タスクの期限" %>
+  <%= f.datetime_select :start_time %>
+</div>
+
+ <%= f.submit "投稿する" %>
+<% end %>
+
+<%= link_to "一覧に戻る", tweets_path %>
