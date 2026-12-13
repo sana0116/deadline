@@ -67,7 +67,7 @@ group :test do
   gem "selenium-webdriver"
 end
 gem 'devise'
-gem 'simple_calendar', '~> 2.0'
+gem 'simple_calendar', '~> 3.1'
 group :production do
   gem 'pg'
 end
