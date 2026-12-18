@@ -1,26 +1,43 @@
-<h2>Log in</h2>
-
-<%= form_for(resource, as: resource_name, url: session_path(resource_name)) do |f| %>
-  <div class="field">
-    <p><%= f.label :email %></p>
-    <p><%= f.email_field :email, autofocus: true, autocomplete: "email" %></p>
-  </div>
-
-  <div class="field">
-    <p><%= f.label :password %></p>
-    <p><%= f.password_field :password, autocomplete: "current-password" %></p>
-  </div>
-
-  <% if devise_mapping.rememberable? %>
-    <div class="field">
-      <p><%= f.check_box :remember_me %></p>
-      <p><%= f.label :remember_me %></p>
+<div class="task-edit-page">
+  <div class="task-edit-card signup-card">
+    <div class="task-edit-header">
+      <%= image_tag "calendar-complete.png",
+    alt: "タスク完了を喜ぶカレンダー",
+    class: "login-illustration" %>
+      <div>
+        <p class="task-edit-eyebrow">MUSE DEADLINE</p>
+        <h1>おかえりなさい</h1>
+        <p class="task-edit-description">ログインしてタスクを確認しましょう。</p>
+      </div>
     </div>
-  <% end %>
 
-  <div class="actions">
-    <%= f.submit "Log in" %>
+    <%= form_for(resource, as: resource_name, url: session_path(resource_name)) do |f| %>
+      <div class="task-edit-field">
+        <%= f.label :email, "メールアドレス" %>
+        <%= f.email_field :email, autofocus: true, autocomplete: "email", class: "task-edit-input" %>
+      </div>
+
+      <div class="task-edit-field">
+        <%= f.label :password, "パスワード" %>
+        <%= f.password_field :password, autocomplete: "current-password", class: "task-edit-input" %>
+      </div>
+
+      <% if devise_mapping.rememberable? %>
+        <div class="login-remember">
+          <%= f.check_box :remember_me %>
+          <%= f.label :remember_me, "ログイン状態を保持する" %>
+        </div>
+      <% end %>
+
+      <div class="task-edit-actions">
+        <%= f.submit "ログイン", class: "task-edit-submit" %>
+      </div>
+    <% end %>
+
+    <div class="signup-links">
+      <%= render "users/shared/links" %>
+    </div>
+
+    <div class="task-edit-sparkle" aria-hidden="true">✦　☁　✧</div>
   </div>
-<% end %>
-
-<%= render "users/shared/links" %>
+</div>

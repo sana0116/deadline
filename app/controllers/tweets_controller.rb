@@ -22,14 +22,24 @@ class TweetsController < ApplicationController
   def edit
     @tweet = Tweet.find(params[:id])
   end
-  def update
-    @tweet = Tweet.find(params[:id])
-    if @tweet.update(tweet_params)
-      render json: { completed: @tweet.completed }
-    else
-      render json: { error: "更新できませんでした" }, status: :unprocessable_entity  
+ def update
+  @tweet = Tweet.find(params[:id])
+
+  if @tweet.update(tweet_params)
+    respond_to do |format|
+      format.json { render json: { completed: @tweet.completed } }
+      format.html { redirect_to action: :index }
+    end
+  else
+    respond_to do |format|
+      format.json do
+        render json: { error: "更新できませんでした" },
+               status: :unprocessable_entity
+      end
+      format.html { render :edit, status: :unprocessable_entity }
     end
   end
+end
   def destroy
     tweet = Tweet.find(params[:id])
     tweet.destroy
@@ -37,6 +47,6 @@ class TweetsController < ApplicationController
   end
   private
   def tweet_params
-    params.require(:tweet).permit(:name, :start_time, :completed)
-  end
+  params.require(:tweet).permit(:body, :name, :start_time, :completed)
+end
 end

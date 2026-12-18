@@ -1,41 +1,166 @@
-<h3>投稿一覧ページ</h3>
-<%= link_to "新規投稿へ", new_tweet_path %>
-<div class="tweets-container">
-  <% @tweets.each do |t| %>
-    <div class="tweet">
-    <%= t.user.email %>
-      <%= t.name %>
-       <%= link_to "詳細へ", tweet_path(t.id) %>
-    </div>
-     <%= link_to "編集する", edit_tweet_path(t.id) %>
-     <%= button_to "削除する", tweet_path(t.id), method: :delete %> 
-  <% end %>
-</div>
-<h2>タスクカレンダー</h2>
+<div class="dashboard">
+ <div class="dashboard-top">
+  <!-- ウェルカムバナー -->
+ <div class="welcome-banner">
 
-<%= month_calendar events: @tweets.where.not(start_time: nil) do |date, tweets| %>
-  <%= date.day %>
+  <%= image_tag "cloud-focus.png", class: "welcome-character" %>
+
+  <div class="welcome-message">
+    <h2>今日も自分のペースで</h2>
+    <p>計画的にタスクをこなして、余裕のある毎日を。</p>
+  </div>
+
+</div>
+
+  <div class="summary-cards">
+
+  <div class="summary-card summary-pink">
+    <div>
+      <h3>TODAY'S DATE</h3>
+      <p class="summary-date"><%= Date.current.strftime("%Y/%m/%d") %></p>
+      <p><%= Date.current.strftime("%A") %></p>
+    </div>
+    <%= image_tag "calendar-plan.png", class: "summary-character" %>
+  </div>
+
+  <div class="summary-card summary-green">
+    <div>
+      <h3>TODAY'S TASKS</h3>
+      <span class="summary-number" id="summary-today">
+        <%= @tweets.where(start_time: Time.current.all_day, completed: false).count %>
+      </span>
+      <p>今日の残りタスク</p>
+    </div>
+    <%= image_tag "cloud-complete.png", class: "summary-character" %>
+  </div>
+
+  <div class="summary-card summary-yellow">
+    <div>
+      <h3>DAILY QUOTE</h3>
+      <% quotes = [
+        "小さな一歩が、大きな変化を生む。",
+        "完璧よりも、前進を。",
+        "昨日の自分より、一歩先へ。",
+        "自分のペースで、進んでいこう。",
+        "今日の努力が、明日の自分をつくる。",
+        "できることから、始めよう。",
+        "積み重ねた時間は、裏切らない。"
+      ] %>
+      <p class="daily-quote"><%= quotes[Date.current.jd % quotes.length] %></p>
+    </div>
+    <%= image_tag "cloud-plan.png", class: "summary-character" %>
+  </div>
+
+</div>
+</div>
+
+<div class="dashboard-grid">
+
+    <!-- カレンダー -->
+    <section class="dashboard-card calendar-card" id="calendar">
+
+      <h2>カレンダー</h2>
+
+   <%= month_calendar events: @tweets.where.not(start_time: nil) do |date, tweets| %>
+  <span class="<%= 'today-date' if date == Date.current %>">
+    <%= date.day %>
+  </span>
 
   <% tweets.each do |tweet| %>
     <div class="calendar-task">
-
-      <input type="checkbox"
-             id="completed_<%= tweet.id %>"
-             <%= "checked" if tweet.completed? %>
-             onchange="updateTask(this, '<%= tweet_path(tweet) %>')">
-
-      <label for="completed_<%= tweet.id %>"
-             class="<%= 'completed-task' if tweet.completed? %>">
-        <%= tweet.name %>
-      </label>
-
+      <%= tweet.name %>
     </div>
   <% end %>
 <% end %>
 
-<h2>作業タイマー</h2>
+      <%= link_to "＋ タスクを追加する", new_tweet_path, class: "add-task-button" %>
 
-<div class="timer">
+    </section>
+
+    <!-- タスク一覧 -->
+   <section class="dashboard-card task-card">
+
+  <h2>タスク一覧</h2>
+<div class="task-progress">
+
+  <div class="progress-info">
+    <span>YOUR PROGRESS</span>
+    <span id="progress-count">0 / 0 完了</span>
+  </div>
+
+  <div class="progress-track">
+    <div id="progress-bar"></div>
+  </div>
+
+  <p id="progress-percent">0%</p>
+
+</div>
+  <div class="tweets-container">
+    <% @tweets.each do |t| %>
+
+      <div class="tweet">
+
+        <div class="task-main">
+
+          <div class="task-item">
+
+            <input type="checkbox"
+                   id="completed_<%= t.id %>"
+                   data-date="<%= t.start_time&.to_date %>"
+                   <%= "checked" if t.completed? %>
+                   onchange="updateTask(this, '<%= tweet_path(t) %>')">
+
+            <label for="completed_<%= t.id %>"
+                   class="<%= 'completed-task' if t.completed? %>">
+              <%= t.name %>
+            </label>
+
+          </div>
+
+          <% if t.start_time.present? %>
+            <span class="task-date">
+              <%= t.start_time.strftime("%m/%d") %>
+            </span>
+          <% end %>
+
+        </div>
+
+        <div class="task-footer">
+
+          <span class="task-user">
+            <%= t.user.email %>
+          </span>
+
+          <div class="task-actions">
+            <%= link_to "詳細", tweet_path(t.id) %>
+            <%= link_to "編集", edit_tweet_path(t.id) %>
+            <%= button_to "削除", tweet_path(t.id), method: :delete %>
+          </div>
+
+        </div>
+
+      </div>
+
+    <% end %>
+  </div>
+
+</section>
+
+<section class="dashboard-card timer-card" id="timer">
+
+  <h2>FOCUS TIMER</h2>
+
+  <div class="timer-layout">
+
+   <div class="timer-message">
+
+  <%= image_tag "calendar-focus.png", class: "timer-character" %>
+  <h3>Make time for yourself.</h3>
+  <p>今日も、自分のペースで頑張ろう。</p>
+
+</div>
+
+    <div class="timer">
   <input type="number" id="timer-min" value="2" min="0">
   <span>分</span>
 
@@ -44,14 +169,22 @@
 
   <br><br>
 
-  <button type="button" onclick="cntStart()">スタート</button>
-  <button type="button" onclick="cntStop()">ストップ</button>
-  <button type="button" onclick="reSet()">リセット</button>
+<button type="button" onclick="cntStart()" class="timer-start" aria-label="スタート">▶</button>
+<button type="button" onclick="cntStop()" class="timer-control" aria-label="一時停止">Ⅱ</button>
+<button type="button" onclick="reSet()" class="timer-control" aria-label="やりなおし">↻</button>
+  </div>
 </div>
+</section>
+
+</div>
+
+
 
 <div id="timer-modal" class="timer-modal">
   <div class="timer-modal-content">
-    <div class="celebration">🎉</div>
+    <div class="celebration">
+  <%= image_tag "calendar-complete.png", class: "celebration-character" %>
+</div>
 
     <h2>チャレンジ達成！</h2>
 
@@ -158,18 +291,57 @@
         throw new Error("更新失敗");
       }
 
-      const data = await response.json();
-
-      checkbox.checked = data.completed;
-
       const label = checkbox.nextElementSibling;
-      label.classList.toggle("completed-task", data.completed);
-
-    } catch (error) {
+      label.classList.toggle("completed-task", completed);
+    
+      } catch (error) {
       checkbox.checked = !completed;
       alert("タスクを更新できませんでした");
-    } finally {
-      checkbox.disabled = false;
     }
+     finally {
+  checkbox.disabled = false;
+  updateProgress();
+}
   }
+ function updateProgress() {
+  const checkboxes = document.querySelectorAll(
+    ".task-item input[type='checkbox']"
+  );
+
+  const total = checkboxes.length;
+
+  const completed = Array.from(checkboxes).filter(
+    checkbox => checkbox.checked
+  ).length;
+
+  const percent = total === 0
+    ? 0
+    : Math.round(completed / total * 100);
+
+  document.getElementById("progress-count").textContent =
+    completed + " / " + total + " 完了";
+
+  document.getElementById("progress-bar").style.width =
+    percent + "%";
+
+  document.getElementById("progress-percent").textContent =
+    percent + "%";
+
+  // 今日の残りタスク数
+  const today = "<%= Date.current %>";
+
+  const todayTasks = Array.from(checkboxes).filter(
+    checkbox => checkbox.dataset.date === today &&
+    !checkbox.checked
+  ).length;
+
+  const summaryToday = document.getElementById("summary-today");
+
+  if (summaryToday) {
+    summaryToday.textContent = todayTasks;
+  }
+}
+
+updateProgress();
+  
 </script>

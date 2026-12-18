@@ -1,5 +1,29 @@
+<div class="task-edit-page">
+  <div class="task-edit-card">
+    <div class="task-edit-header">
+      <%= image_tag "cloud-complete.png", alt: "タスクを応援する雲", class: "task-edit-cloud-image" %>
+      <div>
+        <p class="task-edit-eyebrow">MUSE DEADLINE</p>
+        <h1>タスクを編集</h1>
+        <p class="task-edit-description">内容を整えて、次の一歩を決めよう。</p>
+      </div>
+    </div>
 <%= form_for @tweet do |f| %>
-  <%= f.label :body %>
-  <%= f.text_field :body, :size => 140 %> 
-  <%= f.submit "編集する" %>
+  <div class="task-edit-field">
+    <%= f.label :name, "タスクの内容" %>
+    <%= f.text_field :name, size: 140, class: "task-edit-input" %>
+  </div>
+
+  <div class="task-edit-actions">
+    <%= f.submit "変更を保存", class: "task-edit-submit" %>
+  </div>
 <% end %>
+
+<div class="task-edit-back-row">
+  <%= link_to "戻る", :back, class: "task-edit-back" %>
+</div>
+   
+
+    <div class="task-edit-sparkle" aria-hidden="true">✦　☁　✧</div>
+  </div>
+</div>

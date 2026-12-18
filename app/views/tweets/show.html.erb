@@ -1,9 +1,33 @@
-<h1>GeekTwitter</h1>
-<h3>Tweet詳細</h3>
-<div class="tweet">
-  <p><%= @tweet.body %></p>
-  <p><%= @tweet.created_at %></p>
-</div>
+<div class="task-edit-page">
+  <div class="task-edit-card task-detail-card">
+    <div class="task-detail-header">
+      <%= image_tag "calendar-focus.png",
+          alt: "カレンダーを見ながらタスクに取り組むキャラクター",
+          class: "task-detail-image" %>
 
-<%= link_to "Tweet一覧に戻る", tweets_path %>
-<%= link_to "編集する", edit_tweet_path(@tweet.id) %>
+      <div>
+        <p class="task-edit-eyebrow">MUSE DEADLINE</p>
+        <h1>タスクの詳細</h1>
+      </div>
+    </div>
+
+    <div class="task-detail-content">
+      <h2><%= @tweet.name %></h2>
+
+      <% if @tweet.start_time.present? %>
+        <p class="task-detail-date">
+          期限：<%= @tweet.start_time.strftime("%Y年%m月%d日") %>
+        </p>
+      <% end %>
+
+      <p class="task-detail-date">
+        作成日時：<%= @tweet.created_at.strftime("%Y年%m月%d日 %H:%M") %>
+      </p>
+    </div>
+
+    <div class="task-edit-actions">
+      <%= link_to "一覧に戻る", tweets_path, class: "task-edit-back" %>
+      <%= link_to "編集する", edit_tweet_path(@tweet), class: "task-edit-submit task-detail-edit-link" %>
+    </div>
+  </div>
+</div>

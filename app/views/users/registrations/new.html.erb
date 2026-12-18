@@ -1,29 +1,44 @@
-<h2>Sign up</h2>
+<div class="task-edit-page">
+  <div class="task-edit-card signup-card">
+    <div class="task-edit-header">
+      <div class="task-edit-cloud" aria-hidden="true">☁️</div>
+      <div>
+        <p class="task-edit-eyebrow">MUSE DEADLINE</p>
+        <h1>アカウント登録</h1>
+        <p class="task-edit-description">自分のペースでタスクを管理しましょう。</p>
+      </div>
+    </div>
 
-<%= form_for(resource, as: resource_name, url: registration_path(resource_name)) do |f| %>
-  <%= render "users/shared/error_messages", resource: resource %>
+    <%= form_for(resource, as: resource_name, url: registration_path(resource_name)) do |f| %>
+      <%= render "users/shared/error_messages", resource: resource %>
 
-  <div class="field">
-    <p><%= f.label :email %></p>
-    <p><%= f.email_field :email, autofocus: true, autocomplete: "email" %></p>
-  </div>
+      <div class="task-edit-field">
+        <%= f.label :email, "メールアドレス" %>
+        <%= f.email_field :email, autofocus: true, autocomplete: "email", class: "task-edit-input" %>
+      </div>
 
-  <div class="field">
-    <p><%= f.label :password %></p>
-    <% if @minimum_password_length %>
-      <p><em>(<%= @minimum_password_length %> characters minimum)</em></p>
+      <div class="task-edit-field">
+        <%= f.label :password, "パスワード" %>
+        <% if @minimum_password_length %>
+          <p class="signup-hint"><%= @minimum_password_length %>文字以上で入力してください</p>
+        <% end %>
+        <%= f.password_field :password, autocomplete: "new-password", class: "task-edit-input" %>
+      </div>
+
+      <div class="task-edit-field">
+        <%= f.label :password_confirmation, "パスワード（確認）" %>
+        <%= f.password_field :password_confirmation, autocomplete: "new-password", class: "task-edit-input" %>
+      </div>
+
+      <div class="task-edit-actions">
+        <%= f.submit "登録する", class: "task-edit-submit" %>
+      </div>
     <% end %>
-    <p><%= f.password_field :password, autocomplete: "new-password" %></p>
-  </div>
 
-  <div class="field">
-    <p><%= f.label :password_confirmation %></p>
-    <p><%= f.password_field :password_confirmation, autocomplete: "new-password" %></p>
-  </div>
+    <div class="signup-links">
+      <%= render "users/shared/links" %>
+    </div>
 
-  <div class="actions">
-    <%= f.submit "Sign up" %>
+    <div class="task-edit-sparkle" aria-hidden="true">✦　☁　✧</div>
   </div>
-<% end %>
-
-<%= render "users/shared/links" %>
+</div>

@@ -1,17 +1,35 @@
-<h1>sana</h1>
-<h3>新規投稿ページ</h3>
-<%= form_for @tweet do |f| %>
+<div class="task-edit-page">
+  <div class="task-edit-card">
+    <div class="task-edit-header">
+      <%= image_tag "cloud-complete.png",
+    alt: "タスク追加を応援する雲",
+    class: "task-new-illustration" %>
+      <div>
+        <p class="task-edit-eyebrow">MUSE DEADLINE</p>
+        <h1>新しいタスク</h1>
+        <p class="task-edit-description">やることと期限を決めましょう。</p>
+      </div>
+    </div>
 
-<div class="field">
-    <%= f.label :タスク名 %>
-    <%= f.text_field :name, :size => 30 %>
+    <%= form_for @tweet do |f| %>
+      <div class="task-edit-field">
+        <%= f.label :name, "タスク名" %>
+        <%= f.text_field :name, size: 30, class: "task-edit-input" %>
+      </div>
+
+      <div class="task-edit-field task-new-date-field">
+        <%= f.label :start_time, "タスクの期限" %>
+        <div class="task-new-date-selects">
+          <%= f.datetime_select :start_time %>
+        </div>
+      </div>
+
+      <div class="task-edit-actions">
+        <%= f.submit "タスクを追加", class: "task-edit-submit" %>
+        <%= link_to "一覧に戻る", tweets_path, class: "task-edit-back" %>
+      </div>
+    <% end %>
+
+    <div class="task-edit-sparkle" aria-hidden="true">✦　✧</div>
+  </div>
 </div>
-<div class="field">
-  <%= f.label :start_time, "タスクの期限" %>
-  <%= f.datetime_select :start_time %>
-</div>
-
- <%= f.submit "投稿する" %>
-<% end %>
-
-<%= link_to "一覧に戻る", tweets_path %>
